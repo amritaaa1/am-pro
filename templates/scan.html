@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan Ticket</title>
+</head>
+<body>
+    <h1>Scan Ticket (Simulation)</h1>
+    <form method="POST">
+        <label>Enter QR Code Data:</label>
+        <input type="text" name="qr_data" placeholder="name|email|event" required>
+        <button type="submit">Check Ticket</button>
+    </form>
+
+    {% if ticket %}
+        <h2>Ticket Found:</h2>
+        <p>Name: {{ ticket[0] }}</p>
+        <p>Email: {{ ticket[1] }}</p>
+        <p>Event: {{ ticket[2] }}</p>
+    {% elif ticket is not none %}
+        <p>No matching ticket found.</p>
+    {% endif %}
+</body>
+</html>
